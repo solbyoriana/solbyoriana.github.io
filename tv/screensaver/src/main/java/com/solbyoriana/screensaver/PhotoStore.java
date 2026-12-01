@@ -31,7 +31,8 @@ import java.util.regex.Pattern;
 final class PhotoStore {
     private static final String TAG = "SolPhotos";
     private static final String SITE = "https://solbyoriana.github.io/";
-    private static final long CAP_BYTES = 2L * 1024 * 1024 * 1024;
+    // The app lives on the TV's own 4 GB storage (the USB stick stalled and froze it), so keep this small.
+    private static final long CAP_BYTES = 300L * 1024 * 1024;
     private static final long SYNC_EVERY_MS = 3L * 24 * 60 * 60 * 1000;
     private static final Pattern SHORTCODE = Pattern.compile("/(?:p|reel|tv)/([^/?#]+)");
     private static final AtomicBoolean syncing = new AtomicBoolean();
@@ -112,7 +113,7 @@ final class PhotoStore {
         if (wanted.isEmpty()) throw new IOException("Website returned no photos; not touching the saved ones");
         wanted.sort((a, b) -> b[0].compareTo(a[0]));
 
-        // Newest first until 2 GB, so the oldest are the ones left out once the stick's share is full.
+        // Newest first until 300 MB, so the oldest are the ones left out once the cap is reached.
         Set<String> keep = new HashSet<>();
         long total = 0;
         for (String[] w : wanted) {

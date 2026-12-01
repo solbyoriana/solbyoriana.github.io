@@ -2,7 +2,7 @@
 
 - `screensaver/` — the SOL nail-art screensaver app. After 5 idle minutes it shows the website's photo posts in random order
   (same hide/promo rules as `site/js/app.js`), every 10 s with a slow fade, on a darkened blur with the SOL logo as a round badge centred in the right-hand strip.
-  It refreshes from https://solbyoriana.github.io every 3 days and keeps up to 2 GB on the TV's USB stick.
+  It refreshes from https://solbyoriana.github.io every 3 days and keeps up to 300 MB on the TV's own storage.
   GitHub builds it (`.github/workflows/tv-screensaver.yml`) whenever this folder changes; download `sol-screensaver` from the run.
 - Halloween (October 1 – November 1, `HalloweenLayer.java`): pumpkin garlands in both top corners, a "Happy Halloween"
   sign planted in grass bottom-left, and bats. Flying: 3–7 round white-eyed bats; resting (hanging/sleeping, one per

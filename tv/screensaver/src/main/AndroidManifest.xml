@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- installLocation="auto" lets the app (and its saved photos) live on the TV's USB stick. -->
+<!-- internalOnly: on the USB stick a stall froze the screensaver on a black screen until the stick was pulled. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:installLocation="auto">
+    android:installLocation="internalOnly">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-feature android:name="android.software.leanback" android:required="false" />

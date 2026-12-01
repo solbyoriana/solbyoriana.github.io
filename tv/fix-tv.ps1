@@ -21,12 +21,11 @@ foreach ($p in $off) { & $adb -s $Tv shell pm disable-user --user 0 $p | Out-Hos
 
 if ($Apk) {
     # Wake the TV first: replacing the app while its screensaver runs ends the screensaver, and Android then
-    # puts the TV to sleep (which also unmounts the USB stick).
+    # puts the TV to sleep.
     & $adb -s $Tv shell input keyevent KEYCODE_WAKEUP | Out-Host
-    # Straight onto the USB stick (pm move-package is refused while the TV's spare user profile is locked).
-    $stick = (& $adb -s $Tv shell sm list-volumes private) -match '^private:' | ForEach-Object { ($_ -split ' ')[-1] } | Select-Object -First 1
+    # Onto the TV's own storage, never the USB stick: a stalled stick froze the screensaver on a black screen.
     & $adb -s $Tv push $Apk /data/local/tmp/sol.apk | Out-Host
-    & $adb -s $Tv shell "pm install -r --user 0 --force-uuid $stick /data/local/tmp/sol.apk; rm /data/local/tmp/sol.apk" | Out-Host
+    & $adb -s $Tv shell "pm install -r --user 0 --force-uuid internal /data/local/tmp/sol.apk; rm /data/local/tmp/sol.apk" | Out-Host
 }
 
 & $adb -s $Tv shell @'
